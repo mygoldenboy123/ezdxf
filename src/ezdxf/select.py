@@ -93,7 +93,10 @@ class Circle(SelectionShape):
 
     @override
     def is_inside_bbox(self, entity_bbox: BoundingBox2d) -> bool:
-        return all(self._is_vertex_inside(v) for v in entity_bbox.rect_vertices())
+        return all(
+            self._center.distance(v) < self._radius
+            for v in entity_bbox.rect_vertices()
+        )
 
     @override
     def is_outside_bbox(self, entity_bbox: BoundingBox2d) -> bool:
